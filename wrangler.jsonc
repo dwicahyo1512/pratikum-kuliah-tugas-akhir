@@ -11,7 +11,7 @@
     {
       "binding": "DB",
       "database_name": "pratikum-kuliah-tugas-akhir",
-      "database_id": "00000000-0000-0000-0000-000000000000",
+      "database_id": "435c6446-45e4-43b3-a57d-9778af87fed2",
       "migrations_dir": "drizzle"
     }
   ]
