@@ -11,10 +11,20 @@ export {}
 /* prettier-ignore */
 declare module 'vue' {
   export interface GlobalComponents {
+    AppTopBar: typeof import('./src/components/AppTopBar.vue')['default']
+    BentoSummary: typeof import('./src/components/BentoSummary.vue')['default']
+    CourseFormSheet: typeof import('./src/components/CourseFormSheet.vue')['default']
+    DeleteConfirmDialog: typeof import('./src/components/DeleteConfirmDialog.vue')['default']
+    FilterSortSheet: typeof import('./src/components/FilterSortSheet.vue')['default']
+    MobileBottomNav: typeof import('./src/components/MobileBottomNav.vue')['default']
     RouterLink: typeof import('vue-router')['RouterLink']
     RouterView: typeof import('vue-router')['RouterView']
+    TaskDetailPanel: typeof import('./src/components/TaskDetailPanel.vue')['default']
+    TaskFormModal: typeof import('./src/components/TaskFormModal.vue')['default']
+    TaskRow: typeof import('./src/components/TaskRow.vue')['default']
+    ThemeTogglePill: typeof import('./src/components/ThemeTogglePill.vue')['default']
     UApp: typeof import('./node_modules/.pnpm/@nuxt+ui@4.13.2_286be30c1cf910a4e762654486da78ee/node_modules/@nuxt/ui/dist/runtime/components/App.vue')['default']
-    UColorModeButton: typeof import('./node_modules/.pnpm/@nuxt+ui@4.13.2_286be30c1cf910a4e762654486da78ee/node_modules/@nuxt/ui/dist/runtime/components/color-mode/ColorModeButton.vue')['default']
     UIcon: typeof import('./node_modules/.pnpm/@nuxt+ui@4.13.2_286be30c1cf910a4e762654486da78ee/node_modules/@nuxt/ui/dist/runtime/vue/components/Icon.vue')['default']
+    UndoToast: typeof import('./src/components/UndoToast.vue')['default']
   }
 }

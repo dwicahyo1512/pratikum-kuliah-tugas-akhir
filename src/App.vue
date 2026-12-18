@@ -1,20 +1,47 @@
-<script setup lang="ts"></script>
+<script setup lang="ts">
+import { computed, onMounted } from 'vue'
+import { useRoute } from 'vue-router'
+import AppTopBar from '@/components/AppTopBar.vue'
+import CourseFormSheet from '@/components/CourseFormSheet.vue'
+import DeleteConfirmDialog from '@/components/DeleteConfirmDialog.vue'
+import FilterSortSheet from '@/components/FilterSortSheet.vue'
+import MobileBottomNav from '@/components/MobileBottomNav.vue'
+import TaskFormModal from '@/components/TaskFormModal.vue'
+import UndoToast from '@/components/UndoToast.vue'
+import { useTugasKuStore } from '@/stores/tugasku'
+
+const route = useRoute()
+const store = useTugasKuStore()
+
+const hideShell = computed(() => Boolean(route.meta.hideShell))
+
+onMounted(() => {
+  store.bindNetworkListeners()
+  void store.bootstrap()
+})
+</script>
 
 <template>
   <UApp>
-    <div class="flex min-h-dvh flex-col bg-default text-default">
-      <header class="sticky top-0 z-10 border-b border-default bg-default/80 backdrop-blur">
-        <div class="mx-auto flex h-14 max-w-4xl items-center justify-between px-4">
-          <RouterLink to="/" class="flex items-center gap-2 font-semibold">
-            <UIcon name="i-lucide-clipboard-check" class="size-5 text-primary" />
-            Manajemen Tugas Kuliah
-          </RouterLink>
-          <UColorModeButton aria-label="Ganti tema" />
-        </div>
-      </header>
-      <main class="mx-auto flex w-full max-w-4xl flex-1 flex-col px-4 py-6">
+    <div v-if="hideShell" class="min-h-dvh bg-[var(--tk-bg)] text-[var(--tk-text)]">
+      <RouterView />
+    </div>
+
+    <div v-else class="flex min-h-dvh flex-col bg-[var(--tk-bg)] text-[var(--tk-text)]">
+      <AppTopBar />
+
+      <main class="mx-auto flex w-full max-w-4xl flex-1 flex-col px-4 pt-4 pb-24 md:px-6 md:pt-6 md:pb-10">
         <RouterView />
       </main>
+
+      <MobileBottomNav />
     </div>
+
+    <!-- Global Sheets, Modals & Undo Toast -->
+    <TaskFormModal />
+    <FilterSortSheet />
+    <CourseFormSheet />
+    <DeleteConfirmDialog />
+    <UndoToast />
   </UApp>
 </template>

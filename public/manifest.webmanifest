@@ -1,0 +1,34 @@
+{
+  "name": "TugasKu — Manajemen Tugas Kuliah",
+  "short_name": "TugasKu",
+  "description": "Kelola tugas, catatan kuliah, jadwal, dan deadline dalam satu tempat yang tenang.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F3F6F4",
+  "theme_color": "#15803D",
+  "lang": "id",
+  "icons": [
+    {
+      "src": "/logo-tugasku.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Tambah Tugas Cepat",
+      "short_name": "Tambah Tugas",
+      "description": "Catat tugas kuliah baru dengan cepat",
+      "url": "/tasks/new",
+      "icons": [{ "src": "/logo-tugasku.png", "sizes": "512x512" }]
+    },
+    {
+      "name": "Tugas Hari Ini & Besok",
+      "short_name": "Deadline Dekat",
+      "description": "Lihat tugas yang harus dikumpulkan segera",
+      "url": "/?due=soon",
+      "icons": [{ "src": "/logo-tugasku.png", "sizes": "512x512" }]
+    }
+  ]
+}

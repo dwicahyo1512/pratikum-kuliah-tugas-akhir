@@ -1,2 +1,269 @@
 @import 'tailwindcss';
 @import '@nuxt/ui';
+
+/* ==========================================================================
+   TugasKu Design Tokens — Botanical Sage (Light Nixtio + Dark Vislume)
+   Source: design-system/tugasku/tokens.css & figcraft-design/design.figcraft
+   ========================================================================== */
+
+:root {
+  --tk-bg: #f3f6f4;
+  --tk-card: #ffffff;
+  --tk-subtle: #e9efea;
+  --tk-border: #d9e2dc;
+  --tk-divider: #ebf0ec;
+  --tk-track: #dce5df;
+
+  --tk-text: #11221b;
+  --tk-text-secondary: #465c52;
+  --tk-text-muted: #8ca096;
+
+  --tk-primary: #15803d;
+  --tk-on-primary: #ffffff;
+  --tk-primary-soft: #dcfce7;
+  --tk-on-primary-soft: #166534;
+
+  --tk-urgent: #c2410c;
+  --tk-urgent-soft: #ffedd5;
+  --tk-warning: #a16207;
+  --tk-warning-soft: #fef9c3;
+  --tk-destructive: #dc2626;
+  --tk-destructive-soft: #fee2e2;
+
+  --tk-nav-bg: #11221b;
+  --tk-nav-border: #11221b;
+  --tk-nav-active-bg: #dcfce7;
+  --tk-nav-active-text: #11221b;
+  --tk-nav-inactive-text: #8ca096;
+
+  --tk-tab-active-bg: #11221b;
+  --tk-tab-active-text: #ffffff;
+  --tk-tab-idle-bg: #ffffff;
+
+  --font-heading: 'Poppins', 'Plus Jakarta Sans', sans-serif;
+  --font-body: 'Inter', 'Plus Jakarta Sans', sans-serif;
+
+  /* Align Nuxt UI semantic tokens with Botanical Sage */
+  --ui-bg: var(--tk-bg);
+  --ui-bg-elevated: var(--tk-card);
+  --ui-bg-muted: var(--tk-subtle);
+  --ui-text: var(--tk-text);
+  --ui-text-muted: var(--tk-text-secondary);
+  --ui-border: var(--tk-border);
+  --ui-primary: var(--tk-primary);
+}
+
+.dark {
+  --tk-bg: #080e0b;
+  --tk-card: #101a15;
+  --tk-subtle: #17251e;
+  --tk-border: #21332a;
+  --tk-divider: #192820;
+  --tk-track: #1f3027;
+
+  --tk-text: #ecfdf5;
+  --tk-text-secondary: #8fb3a1;
+  --tk-text-muted: #597a6a;
+
+  --tk-primary: #34d399;
+  --tk-on-primary: #080e0b;
+  --tk-primary-soft: #102e22;
+  --tk-on-primary-soft: #6ee7b7;
+
+  --tk-urgent: #fdba74;
+  --tk-urgent-soft: #33190b;
+  --tk-warning: #fde047;
+  --tk-warning-soft: #2b240a;
+  --tk-destructive: #f87171;
+  --tk-destructive-soft: #33190b;
+
+  --tk-nav-bg: #121e18;
+  --tk-nav-border: #21332a;
+  --tk-nav-active-bg: #34d399;
+  --tk-nav-active-text: #080e0b;
+  --tk-nav-inactive-text: #597a6a;
+
+  --tk-tab-active-bg: #ecfdf5;
+  --tk-tab-active-text: #080e0b;
+  --tk-tab-idle-bg: #131f19;
+
+  --ui-bg: var(--tk-bg);
+  --ui-bg-elevated: var(--tk-card);
+  --ui-bg-muted: var(--tk-subtle);
+  --ui-text: var(--tk-text);
+  --ui-text-muted: var(--tk-text-secondary);
+  --ui-border: var(--tk-border);
+  --ui-primary: var(--tk-primary);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-body);
+    background-color: var(--tk-bg);
+    color: var(--tk-text);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--tk-bg);
+    color: var(--tk-text);
+    margin: 0;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-heading {
+    font-family: var(--font-heading);
+    letter-spacing: -0.02em;
+  }
+
+  button,
+  a,
+  [role='button'],
+  select,
+  input[type='checkbox'] {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--tk-primary);
+    outline-offset: 2px;
+  }
+}
+
+.tk-card {
+  background-color: var(--tk-card);
+  border: 1px solid var(--tk-border);
+  border-radius: 20px;
+}
+
+.tk-card-sm {
+  background-color: var(--tk-card);
+  border: 1px solid var(--tk-border);
+  border-radius: 16px;
+}
+
+.tk-input {
+  background-color: var(--tk-card);
+  border: 1px solid var(--tk-border);
+  color: var(--tk-text);
+  border-radius: 12px;
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.tk-input::placeholder {
+  color: var(--tk-text-muted);
+}
+
+.tk-input:focus {
+  border-color: var(--tk-primary);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--tk-primary) 18%, transparent);
+  outline: none;
+}
+
+.tk-subtle-input {
+  background-color: var(--tk-bg);
+  border: 1px solid var(--tk-border);
+  color: var(--tk-text);
+  border-radius: 12px;
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.tk-subtle-input::placeholder {
+  color: var(--tk-text-muted);
+}
+
+.tk-subtle-input:focus {
+  border-color: var(--tk-primary);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--tk-primary) 18%, transparent);
+  outline: none;
+}
+
+/* Subject badge palette matching MASTER.md & design.figcraft */
+.subj-green {
+  --subj-bg: #dcfce7;
+  --subj-text: #166534;
+  --subj-bar: #16a34a;
+}
+.dark .subj-green {
+  --subj-bg: #102e22;
+  --subj-text: #6ee7b7;
+  --subj-bar: #34d399;
+}
+
+.subj-sky {
+  --subj-bg: #e0f2fe;
+  --subj-text: #0369a1;
+  --subj-bar: #0284c7;
+}
+.dark .subj-sky {
+  --subj-bg: #0c263b;
+  --subj-text: #7dd3fc;
+  --subj-bar: #38bdf8;
+}
+
+.subj-orange {
+  --subj-bg: #ffedd5;
+  --subj-text: #c2410c;
+  --subj-bar: #ea580c;
+}
+.dark .subj-orange {
+  --subj-bg: #33190b;
+  --subj-text: #fdba74;
+  --subj-bar: #fb923c;
+}
+
+.subj-lime {
+  --subj-bg: #ecfccb;
+  --subj-text: #3f6212;
+  --subj-bar: #65a30d;
+}
+.dark .subj-lime {
+  --subj-bg: #1c2b0e;
+  --subj-text: #bef264;
+  --subj-bar: #84cc16;
+}
+
+.subj-violet {
+  --subj-bg: #f3e8ff;
+  --subj-text: #6d28d9;
+  --subj-bar: #7c3aed;
+}
+.dark .subj-violet {
+  --subj-bg: #26143d;
+  --subj-text: #d8b4fe;
+  --subj-bar: #a78bfa;
+}
+
+.subj-slate {
+  --subj-bg: #e2e8f0;
+  --subj-text: #334155;
+  --subj-bar: #475569;
+}
+.dark .subj-slate {
+  --subj-bg: #1e293b;
+  --subj-text: #cbd5e1;
+  --subj-bar: #94a3b8;
+}
+
+/* Hide scrollbars on horizontal filter chip strips */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
