@@ -53,7 +53,7 @@ async function addNote() {
 </script>
 
 <template>
-  <div class="mx-auto max-w-2xl space-y-4">
+  <div class="mx-auto w-full min-w-0 max-w-2xl space-y-4">
     <!-- Top Nav matching Screen 03 / 1. Detail 1 Mata Kuliah -->
     <div class="flex items-center justify-between gap-2">
       <button

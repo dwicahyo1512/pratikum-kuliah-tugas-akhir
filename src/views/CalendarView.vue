@@ -178,10 +178,10 @@ function handleEventClick(ev: TimelineEvent) {
 </script>
 
 <template>
-  <div class="mx-auto max-w-2xl space-y-4">
+  <div class="mx-auto w-full min-w-0 max-w-2xl space-y-4">
     <!-- Header matching Screen 02 / 5. Kalender & Feed (.ics) -->
-    <div class="flex items-center justify-between gap-2">
-      <div>
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <div class="min-w-0">
         <h1 class="font-heading text-xl font-bold text-[var(--tk-text)]">Kalender &amp; Feed</h1>
         <p class="text-[11px] font-medium text-[var(--tk-text-secondary)]">
           {{ formatMonthYear(selectedDate) }}, Minggu {{ store.profile.week }}
@@ -190,7 +190,7 @@ function handleEventClick(ev: TimelineEvent) {
 
       <button
         type="button"
-        class="rounded-full bg-[var(--tk-primary-soft)] px-3.5 py-1.5 text-xs font-semibold text-[var(--tk-on-primary-soft)] transition-opacity hover:opacity-85"
+        class="shrink-0 rounded-full bg-[var(--tk-primary-soft)] px-3.5 py-1.5 text-xs font-semibold text-[var(--tk-on-primary-soft)] transition-opacity hover:opacity-85"
         @click="goToToday"
       >
         Hari Ini
@@ -198,16 +198,16 @@ function handleEventClick(ev: TimelineEvent) {
     </div>
 
     <!-- ICS Feed Card -->
-    <section class="tk-card space-y-2.5 p-4">
-      <div class="flex items-center justify-between gap-2">
-        <div class="flex items-center gap-2">
-          <UIcon name="i-lucide-calendar-sync" class="size-4 text-[var(--tk-primary)]" />
+    <section class="tk-card w-full min-w-0 space-y-2.5 p-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex min-w-0 items-center gap-2">
+          <UIcon name="i-lucide-calendar-sync" class="size-4 shrink-0 text-[var(--tk-primary)]" />
           <h2 class="font-heading text-sm font-bold text-[var(--tk-text)]">
             Sinkron Kalender (.ics)
           </h2>
         </div>
         <span
-          class="rounded-full bg-[var(--tk-primary-soft)] px-2.5 py-0.5 text-[10px] font-semibold text-[var(--tk-primary)]"
+          class="shrink-0 rounded-full bg-[var(--tk-primary-soft)] px-2.5 py-0.5 text-[10px] font-semibold text-[var(--tk-primary)]"
         >
           Aktif
         </span>
@@ -218,15 +218,15 @@ function handleEventClick(ev: TimelineEvent) {
         widget kalender HP.
       </p>
 
-      <div class="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-[var(--tk-subtle)] p-2 pl-3 sm:flex-nowrap">
+      <div class="flex flex-col gap-2 rounded-xl bg-[var(--tk-subtle)] p-2.5 sm:flex-row sm:items-center sm:justify-between sm:py-2 sm:pr-2 sm:pl-3">
         <code class="min-w-0 flex-1 truncate text-[11px] font-medium text-[var(--tk-text)]">{{ icsUrl }}</code>
-        <div class="flex shrink-0 items-center gap-1.5">
+        <div class="flex shrink-0 items-center justify-end gap-1.5">
           <a
             href="/api/calendar.ics"
             download="tugasku-calendar.ics"
             class="inline-flex items-center gap-1 rounded-lg border border-[var(--tk-border)] bg-[var(--tk-card)] px-2.5 py-1.5 text-[10.5px] font-semibold text-[var(--tk-text-secondary)] hover:text-[var(--tk-text)]"
           >
-            <UIcon name="i-lucide-download" class="size-3" />
+            <UIcon name="i-lucide-download" class="size-3 shrink-0" />
             <span>.ics</span>
           </a>
           <button
@@ -241,12 +241,12 @@ function handleEventClick(ev: TimelineEvent) {
     </section>
 
     <!-- 7-Day Week Strip -->
-    <div class="grid grid-cols-7 gap-1 sm:gap-1.5">
+    <div class="grid w-full grid-cols-7 gap-1 sm:gap-1.5">
       <button
         v-for="d in weekDays"
         :key="d.label + d.dateNum"
         type="button"
-        class="flex min-w-0 flex-col items-center gap-1 rounded-2xl border py-2 transition-colors sm:py-2.5"
+        class="flex min-w-0 flex-col items-center gap-0.5 rounded-xl border py-2 transition-colors sm:gap-1 sm:rounded-2xl sm:py-2.5"
         :class="
           d.isSelected
             ? 'border-[var(--tk-primary)] bg-[var(--tk-primary)] text-[var(--tk-on-primary)]'
@@ -255,17 +255,17 @@ function handleEventClick(ev: TimelineEvent) {
         @click="selectedDate = d.date"
       >
         <span
-          class="text-[10px] font-medium"
+          class="text-[9.5px] font-medium sm:text-[10px]"
           :class="d.isSelected ? 'opacity-85' : 'text-[var(--tk-text-muted)]'"
         >
           {{ d.label }}
         </span>
-        <span class="text-sm font-bold">{{ d.dateNum }}</span>
+        <span class="text-xs font-bold sm:text-sm">{{ d.dateNum }}</span>
       </button>
     </div>
 
     <!-- Daily Timeline Groups -->
-    <div class="space-y-4">
+    <div class="w-full space-y-4">
       <section v-for="group in dayGroups" :key="group.key" class="space-y-2">
         <h3 class="px-1 text-[11px] font-semibold text-[var(--tk-text-secondary)]">
           {{ group.label }}
@@ -282,9 +282,9 @@ function handleEventClick(ev: TimelineEvent) {
           <div
             v-for="ev in group.events"
             :key="ev.id"
-            class="grid grid-cols-[44px_minmax(0,1fr)] items-center gap-2.5"
+            class="grid w-full grid-cols-[44px_minmax(0,1fr)] items-center gap-2 sm:gap-2.5"
           >
-            <span class="text-[11px] font-semibold text-[var(--tk-text-secondary)]">
+            <span class="whitespace-nowrap text-[11px] font-semibold text-[var(--tk-text-secondary)]">
               {{ ev.time }}
             </span>
 
@@ -292,7 +292,7 @@ function handleEventClick(ev: TimelineEvent) {
               :role="ev.taskId ? 'button' : undefined"
               :tabindex="ev.taskId ? 0 : undefined"
               :class="ev.colorClass"
-              class="flex items-stretch gap-2.5 rounded-2xl p-3 transition-opacity"
+              class="flex min-w-0 items-stretch gap-2.5 rounded-2xl p-3 transition-opacity"
               :style="
                 ev.isDeadline
                   ? 'background-color: var(--tk-urgent-soft)'

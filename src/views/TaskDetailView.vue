@@ -14,7 +14,7 @@ const task = computed(() =>
 </script>
 
 <template>
-  <div class="mx-auto max-w-xl space-y-4">
+  <div class="mx-auto w-full min-w-0 max-w-xl space-y-4">
     <!-- Top Nav matching Screen 02 / 3. Detail Tugas -->
     <div class="flex items-center justify-between gap-2">
       <button
