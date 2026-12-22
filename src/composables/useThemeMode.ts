@@ -8,6 +8,10 @@ const preference = ref<ThemePreference>('auto')
 const resolved = ref<'light' | 'dark'>('light')
 let initialized = false
 
+/**
+ * Menerapkan tema ('light' atau 'dark') ke elemen <html>
+ * berdasarkan preferensi pengguna atau pengaturan sistem operasi.
+ */
 function applyTheme() {
   if (typeof window === 'undefined') return
   const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches
@@ -17,6 +21,10 @@ function applyTheme() {
   document.documentElement.classList.toggle('dark', next === 'dark')
 }
 
+/**
+ * Inisialisasi tema satu kali saat aplikasi berjalan:
+ * membaca preferensi tersimpan dari localStorage lalu mendengarkan perubahan tema sistem.
+ */
 function initTheme() {
   if (initialized || typeof window === 'undefined') return
   initialized = true
@@ -34,11 +42,16 @@ function initTheme() {
   })
 }
 
+/**
+ * Composable untuk mengelola mode tema (light, dark, atau auto).
+ * Mengembalikan state reaktif dan fungsi untuk mengubah/mengganti tema.
+ */
 export function useThemeMode() {
   initTheme()
 
   const isDark = computed(() => resolved.value === 'dark')
 
+  /** Menyimpan preferensi tema baru ke localStorage lalu menerapkannya. */
   function setPreference(next: ThemePreference) {
     preference.value = next
     try {
@@ -49,10 +62,12 @@ export function useThemeMode() {
     applyTheme()
   }
 
+  /** Beralih cepat antara mode terang dan mode gelap. */
   function toggle() {
     setPreference(isDark.value ? 'light' : 'dark')
   }
 
+  /** Memutar preferensi tema secara berurutan: light -> dark -> auto. */
   function cycle() {
     if (preference.value === 'light') setPreference('dark')
     else if (preference.value === 'dark') setPreference('auto')

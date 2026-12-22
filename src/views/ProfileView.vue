@@ -25,6 +25,7 @@ const semesters = [
   'Semester 8',
 ]
 
+/** Beralih antara mode lihat dan mode edit profil; saat disimpan langsung memperbarui data di store. */
 function toggleEdit() {
   if (isEditingProfile.value) {
     store.updateProfile({
@@ -46,6 +47,7 @@ const themeModeLabel = computed(() => {
   return 'Otomatis'
 })
 
+/** Menandai pengguna keluar (isAuthenticated: false) dan mengarahkan ke halaman login. */
 function handleLogout() {
   store.updateProfile({ isAuthenticated: false })
   store.showToast('Anda telah keluar dari akun')
@@ -99,7 +101,7 @@ function handleLogout() {
         </span>
       </div>
 
-      <div v-else class="flex-1 space-y-2">
+      <div v-else class="min-w-0 flex-1 space-y-2">
         <input
           v-model="editName"
           type="text"
@@ -138,8 +140,8 @@ function handleLogout() {
       </div>
 
       <!-- Active Semester -->
-      <div class="flex items-center justify-between gap-3 py-3.5">
-        <div>
+      <div class="flex flex-wrap items-center justify-between gap-3 py-3.5 sm:flex-nowrap">
+        <div class="min-w-0 flex-1">
           <div class="text-xs font-semibold text-[var(--tk-text)]">Semester Aktif</div>
           <div class="text-[11px] text-[var(--tk-text-secondary)]">
             Ganti semester atau arsipkan semester lalu
@@ -148,7 +150,7 @@ function handleLogout() {
         <select
           :value="store.profile.semester"
           aria-label="Pilih semester aktif"
-          class="rounded-xl bg-[var(--tk-subtle)] px-3 py-1.5 text-xs font-semibold text-[var(--tk-text)]"
+          class="shrink-0 rounded-xl bg-[var(--tk-subtle)] px-3 py-1.5 text-xs font-semibold text-[var(--tk-text)]"
           @change="
             store.updateProfile({ semester: ($event.target as HTMLSelectElement).value })
           "
@@ -158,8 +160,8 @@ function handleLogout() {
       </div>
 
       <!-- Change Password -->
-      <div class="flex items-center justify-between gap-3 py-3.5">
-        <div>
+      <div class="flex flex-wrap items-center justify-between gap-3 py-3.5 sm:flex-nowrap">
+        <div class="min-w-0 flex-1">
           <div class="text-xs font-semibold text-[var(--tk-text)]">Ubah Kata Sandi</div>
           <div class="text-[11px] text-[var(--tk-text-secondary)]">
             Terakhir diperbarui 14 hari lalu
@@ -167,15 +169,15 @@ function handleLogout() {
         </div>
         <RouterLink
           to="/reset-password"
-          class="rounded-xl bg-[var(--tk-subtle)] px-3.5 py-1.5 text-xs font-semibold text-[var(--tk-text)] transition-colors hover:bg-[var(--tk-border)]"
+          class="shrink-0 rounded-xl bg-[var(--tk-subtle)] px-3.5 py-1.5 text-xs font-semibold text-[var(--tk-text)] transition-colors hover:bg-[var(--tk-border)]"
         >
           Ubah
         </RouterLink>
       </div>
 
       <!-- Theme Mode -->
-      <div class="flex items-center justify-between gap-3 py-3.5">
-        <div>
+      <div class="flex flex-wrap items-center justify-between gap-3 py-3.5 sm:flex-nowrap">
+        <div class="min-w-0 flex-1">
           <div class="text-xs font-semibold text-[var(--tk-text)]">Mode Tampilan</div>
           <div class="text-[11px] text-[var(--tk-text-secondary)]">
             Light Nixtio / Dark Vislume
@@ -183,7 +185,7 @@ function handleLogout() {
         </div>
         <button
           type="button"
-          class="rounded-xl bg-[var(--tk-primary-soft)] px-3.5 py-1.5 text-xs font-semibold text-[var(--tk-on-primary-soft)] transition-opacity hover:opacity-85"
+          class="shrink-0 rounded-xl bg-[var(--tk-primary-soft)] px-3.5 py-1.5 text-xs font-semibold text-[var(--tk-on-primary-soft)] transition-opacity hover:opacity-85"
           @click="cycleThemeMode"
         >
           {{ themeModeLabel }}
@@ -192,8 +194,8 @@ function handleLogout() {
     </section>
 
     <!-- Data Backup Card -->
-    <section class="tk-card flex items-center justify-between gap-3 px-5 py-4">
-      <div>
+    <section class="tk-card flex flex-wrap items-center justify-between gap-3 px-5 py-4 sm:flex-nowrap">
+      <div class="min-w-0 flex-1">
         <div class="text-xs font-semibold text-[var(--tk-text)]">Export Backup JSON</div>
         <div class="text-[11px] text-[var(--tk-text-secondary)]">
           Unduh seluruh tugas, catatan &amp; jadwal
@@ -201,7 +203,7 @@ function handleLogout() {
       </div>
       <button
         type="button"
-        class="inline-flex items-center gap-1.5 rounded-xl bg-[var(--tk-primary-soft)] px-3.5 py-2 text-xs font-semibold text-[var(--tk-on-primary-soft)] hover:opacity-85"
+        class="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-[var(--tk-primary-soft)] px-3.5 py-2 text-xs font-semibold text-[var(--tk-on-primary-soft)] hover:opacity-85"
         @click="store.exportBackupJson"
       >
         <UIcon name="i-lucide-download" class="size-3.5" />

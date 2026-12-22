@@ -3,10 +3,12 @@ import { useTugasKuStore } from '@/stores/tugasku'
 
 const store = useTugasKuStore()
 
+/** Menutup dialog konfirmasi hapus tanpa menghapus tugas. */
 function cancel() {
   store.deleteTargetTask = null
 }
 
+/** Mengonfirmasi penghapusan tugas terpilih dari store dan database. */
 async function confirmDelete() {
   const target = store.deleteTargetTask
   if (!target) return

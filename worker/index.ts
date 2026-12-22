@@ -45,6 +45,7 @@ const createNoteSchema = z.object({
   content: z.string().trim().min(1).max(4000),
 })
 
+/** Mengurai string JSON checklist dari database menjadi array tervalidasi (atau array kosong jika gagal). */
 function parseChecklist(raw: string | null) {
   if (!raw) return []
   try {
@@ -56,6 +57,7 @@ function parseChecklist(raw: string | null) {
   }
 }
 
+/** Mengubah baris tabel tasks dari Drizzle menjadi objek JSON siap kirim ke frontend. */
 function serializeTask(row: typeof tasks.$inferSelect) {
   return {
     id: row.id,
@@ -71,6 +73,7 @@ function serializeTask(row: typeof tasks.$inferSelect) {
   }
 }
 
+/** Mengubah baris tabel courses dari Drizzle menjadi objek JSON siap kirim ke frontend. */
 function serializeCourse(row: typeof courses.$inferSelect) {
   return {
     id: row.id,
@@ -84,6 +87,7 @@ function serializeCourse(row: typeof courses.$inferSelect) {
   }
 }
 
+/** Mengubah baris tabel notes dari Drizzle menjadi objek JSON siap kirim ke frontend. */
 function serializeNote(row: typeof notes.$inferSelect) {
   return {
     id: row.id,
@@ -94,6 +98,7 @@ function serializeNote(row: typeof notes.$inferSelect) {
   }
 }
 
+/** Membuat objek Date dengan selisih hari tertentu dari hari ini pada jam dan menit yang ditentukan. */
 function dayOffsetTimestamp(days: number, hours: number, minutes: number) {
   const d = new Date()
   d.setDate(d.getDate() + days)
@@ -101,6 +106,7 @@ function dayOffsetTimestamp(days: number, hours: number, minutes: number) {
   return d
 }
 
+/** Mengisi data awal (seed) mata kuliah, tugas, dan catatan apabila database masih kosong. */
 async function ensureSeedData(db: ReturnType<typeof drizzle>) {
   const existingCourses = await db.select().from(courses).limit(1)
   const existingTasks = await db.select().from(tasks).limit(1)
@@ -269,6 +275,7 @@ async function ensureSeedData(db: ReturnType<typeof drizzle>) {
   return true
 }
 
+/** Memformat objek Date ke format timestamp UTC standar iCalendar (YYYYMMDDTHHMMSSZ). */
 function formatIcsDate(date: Date) {
   const pad = (n: number) => String(n).padStart(2, '0')
   return (
@@ -283,10 +290,12 @@ function formatIcsDate(date: Date) {
   )
 }
 
+/** Meng-escape karakter khusus (backslash, titik koma, koma, newline) agar valid dalam format file .ics. */
 function escapeIcsText(text: string) {
   return text.replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\n/g, '\\n')
 }
 
+/** Mengubah timestamp deadline menjadi teks relatif ringkas untuk respons endpoint widget. */
 function formatRelativeDue(dueMs: number | null) {
   if (!dueMs) return 'Tanpa deadline'
   const now = new Date()

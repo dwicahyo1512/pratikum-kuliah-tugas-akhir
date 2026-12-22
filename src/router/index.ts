@@ -76,6 +76,7 @@ const router = createRouter({
       meta: { hideShell: true },
     },
   ],
+  /** Selalu gulir halaman ke paling atas setiap kali berpindah route. */
   scrollBehavior() {
     return { top: 0 }
   },

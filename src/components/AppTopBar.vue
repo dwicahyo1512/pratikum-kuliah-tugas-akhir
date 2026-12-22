@@ -30,18 +30,18 @@ const initials = computed(() => getInitials(store.profile.name))
   <header
     class="sticky top-0 z-30 border-b border-[var(--tk-border)]/80 bg-[var(--tk-bg)]/90 backdrop-blur-md"
   >
-    <div class="mx-auto flex h-16 max-w-4xl items-center justify-between gap-3 px-4 md:px-6">
+    <div class="mx-auto flex h-16 max-w-4xl items-center justify-between gap-2 px-3 sm:gap-3 sm:px-4 md:px-6">
       <!-- Left: Logo + Brand + Desktop Nav -->
-      <div class="flex items-center gap-5">
-        <RouterLink to="/" class="flex items-center gap-2.5">
+      <div class="flex min-w-0 items-center gap-3 lg:gap-5">
+        <RouterLink to="/" class="flex min-w-0 items-center gap-2 sm:gap-2.5">
           <div
             class="flex size-9 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-[var(--tk-border)] bg-[#F6F7F5] p-1"
           >
             <img src="/logo-tugasku.png" alt="Logo TugasKu" class="size-full object-contain" />
           </div>
-          <div class="leading-tight">
-            <div class="font-heading text-[18px] font-bold text-[var(--tk-text)]">TugasKu</div>
-            <div class="text-[11px] font-medium text-[var(--tk-text-secondary)] md:hidden">
+          <div class="min-w-0 leading-tight">
+            <div class="truncate font-heading text-[16px] font-bold text-[var(--tk-text)] sm:text-[18px]">TugasKu</div>
+            <div class="truncate text-[10.5px] font-medium text-[var(--tk-text-secondary)] sm:text-[11px] md:hidden">
               {{ store.profile.semester }}, Minggu {{ store.profile.week }}
             </div>
           </div>
@@ -51,7 +51,7 @@ const initials = computed(() => getInitials(store.profile.name))
         <nav aria-label="Navigasi utama" class="hidden items-center gap-1 md:flex">
           <RouterLink
             to="/"
-            class="rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors duration-200"
+            class="whitespace-nowrap rounded-full px-2.5 py-1.5 text-xs font-semibold transition-colors duration-200 lg:px-3.5"
             :class="
               isHome
                 ? 'bg-[var(--tk-primary-soft)] text-[var(--tk-on-primary-soft)]'
@@ -62,7 +62,7 @@ const initials = computed(() => getInitials(store.profile.name))
           </RouterLink>
           <RouterLink
             to="/courses"
-            class="rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors duration-200"
+            class="whitespace-nowrap rounded-full px-2.5 py-1.5 text-xs font-semibold transition-colors duration-200 lg:px-3.5"
             :class="
               isAcademic
                 ? 'bg-[var(--tk-primary-soft)] text-[var(--tk-on-primary-soft)]'
@@ -73,7 +73,7 @@ const initials = computed(() => getInitials(store.profile.name))
           </RouterLink>
           <RouterLink
             to="/integrations"
-            class="rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors duration-200"
+            class="whitespace-nowrap rounded-full px-2.5 py-1.5 text-xs font-semibold transition-colors duration-200 lg:px-3.5"
             :class="
               isIntegrations
                 ? 'bg-[var(--tk-primary-soft)] text-[var(--tk-on-primary-soft)]'
@@ -89,7 +89,7 @@ const initials = computed(() => getInitials(store.profile.name))
       <div class="flex shrink-0 items-center gap-1.5 sm:gap-2">
         <!-- Mobile Offline Ready Pill -->
         <span
-          class="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-1 text-[10px] font-semibold md:hidden"
+          class="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full px-2 py-1 text-[10px] font-semibold sm:px-2.5 md:hidden"
           :class="
             store.isOnline
               ? 'bg-[var(--tk-primary-soft)] text-[var(--tk-on-primary-soft)]'
@@ -100,7 +100,8 @@ const initials = computed(() => getInitials(store.profile.name))
             class="size-1.5 shrink-0 rounded-full"
             :class="store.isOnline ? 'bg-[var(--tk-primary)]' : 'bg-[var(--tk-warning)]'"
           />
-          {{ store.isOnline ? 'Offline Siap' : 'Offline' }}
+          <span class="hidden min-[380px]:inline">{{ store.isOnline ? 'Offline Siap' : 'Offline' }}</span>
+          <span class="min-[380px]:hidden">{{ store.isOnline ? 'Siap' : 'Off' }}</span>
         </span>
 
         <ThemeTogglePill />
@@ -108,7 +109,7 @@ const initials = computed(() => getInitials(store.profile.name))
         <RouterLink
           to="/profile"
           aria-label="Profil dan Pengaturan Akun"
-          class="flex size-9 items-center justify-center rounded-full border border-[var(--tk-border)] bg-[var(--tk-card)] text-xs font-bold text-[var(--tk-on-primary-soft)] transition-colors duration-200 hover:border-[var(--tk-primary)]"
+          class="flex size-9 shrink-0 items-center justify-center rounded-full border border-[var(--tk-border)] bg-[var(--tk-card)] text-xs font-bold text-[var(--tk-on-primary-soft)] transition-colors duration-200 hover:border-[var(--tk-primary)]"
           :class="
             route.path === '/profile'
               ? 'border-[var(--tk-primary)] bg-[var(--tk-primary-soft)]'
@@ -120,10 +121,10 @@ const initials = computed(() => getInitials(store.profile.name))
 
         <button
           type="button"
-          class="hidden h-9 items-center gap-1.5 rounded-full bg-[var(--tk-primary)] px-4 text-xs font-semibold text-[var(--tk-on-primary)] transition-opacity duration-200 hover:opacity-90 md:inline-flex"
+          class="hidden h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-[var(--tk-primary)] px-3.5 text-xs font-semibold text-[var(--tk-on-primary)] transition-opacity duration-200 hover:opacity-90 md:inline-flex lg:px-4"
           @click="store.openCreateTaskModal()"
         >
-          <UIcon name="i-lucide-plus" class="size-4" />
+          <UIcon name="i-lucide-plus" class="size-4 shrink-0" />
           <span>Tambah Tugas</span>
         </button>
       </div>

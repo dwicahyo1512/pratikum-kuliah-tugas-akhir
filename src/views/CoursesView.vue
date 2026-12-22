@@ -57,6 +57,7 @@ const icsUrl = computed(() => {
   return 'https://tugasku.app/api/calendar.ics'
 })
 
+/** Menghitung jumlah tugas total, selesai, aktif, dan persentase progres untuk satu mata kuliah. */
 function getCourseStats(course: CourseItem) {
   const related = store.tasks.filter((t) => t.course === course.name)
   const done = related.filter((t) => t.status === 'done').length
@@ -65,6 +66,7 @@ function getCourseStats(course: CourseItem) {
   return { total: related.length, done, active, pct }
 }
 
+/** Menyalin URL feed kalender (.ics) ke clipboard dan menampilkan toast konfirmasi. */
 async function copyIcsUrl() {
   try {
     await navigator.clipboard.writeText(icsUrl.value)
@@ -78,6 +80,7 @@ async function copyIcsUrl() {
   }
 }
 
+/** Membuka atau menutup form tambah catatan baru dan mengisi mata kuliah default. */
 function openNewNote() {
   noteCourse.value = store.courses[0]?.name || 'Pemrograman Web'
   noteTitle.value = ''
@@ -85,6 +88,7 @@ function openNewNote() {
   showNoteForm.value = !showNoteForm.value
 }
 
+/** Validasi dan simpan catatan kuliah baru ke store serta API, lalu tutup form catatan. */
 async function submitNote() {
   if (noteTitle.value.trim().length < 2 || !noteContent.value.trim()) return
   await store.createNote({
@@ -131,8 +135,8 @@ const upcomingCalendarCards = computed(() => {
 <template>
   <div class="grid grid-cols-1 gap-5 md:grid-cols-[minmax(0,1fr)_minmax(0,1.08fr)] md:items-start">
     <!-- LEFT COLUMN: Mata Kuliah + Catatan Kuliah Terbaru -->
-    <div class="space-y-4">
-      <div class="flex items-center justify-between gap-2">
+    <div class="min-w-0 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
         <div>
           <h1 class="font-heading text-xl font-bold text-[var(--tk-text)]">
             Mata Kuliah ({{ store.courses.length }})
@@ -161,7 +165,7 @@ const upcomingCalendarCards = computed(() => {
           :class="`subj-${course.color}`"
           class="tk-card block space-y-2.5 p-4 transition-colors duration-200 hover:border-[var(--tk-primary)]"
         >
-          <div class="flex items-center justify-between gap-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
             <span
               class="inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-semibold"
               style="background-color: var(--subj-bg); color: var(--subj-text)"
@@ -173,9 +177,9 @@ const upcomingCalendarCards = computed(() => {
             </span>
           </div>
 
-          <div class="flex items-center justify-between text-xs font-medium text-[var(--tk-text)]">
-            <span>{{ course.scheduleDay }}, {{ course.scheduleTime }} • {{ course.room }}</span>
-            <UIcon name="i-lucide-chevron-right" class="size-4 text-[var(--tk-text-muted)]" />
+          <div class="flex items-center justify-between gap-2 text-xs font-medium text-[var(--tk-text)]">
+            <span class="min-w-0">{{ course.scheduleDay }}, {{ course.scheduleTime }} • {{ course.room }}</span>
+            <UIcon name="i-lucide-chevron-right" class="size-4 shrink-0 text-[var(--tk-text-muted)]" />
           </div>
 
           <!-- Progress Track -->
@@ -274,7 +278,7 @@ const upcomingCalendarCards = computed(() => {
     </div>
 
     <!-- RIGHT COLUMN (Desktop): Kalender & Feed .ics Split (Screen 05 / 3) -->
-    <aside class="hidden space-y-4 md:block">
+    <aside class="hidden min-w-0 space-y-4 md:block">
       <!-- ICS Feed Card -->
       <div class="tk-card space-y-3 p-4">
         <div class="flex items-center justify-between gap-2">
@@ -289,7 +293,7 @@ const upcomingCalendarCards = computed(() => {
         </div>
 
         <div class="flex items-center justify-between gap-2 rounded-xl bg-[var(--tk-subtle)] p-2 pl-3">
-          <code class="truncate text-[11px] font-medium text-[var(--tk-text)]">{{ icsUrl }}</code>
+          <code class="min-w-0 flex-1 truncate text-[11px] font-medium text-[var(--tk-text)]">{{ icsUrl }}</code>
           <button
             type="button"
             class="shrink-0 rounded-lg bg-[var(--tk-primary)] px-3 py-1.5 text-[10.5px] font-semibold text-[var(--tk-on-primary)] transition-opacity hover:opacity-90"

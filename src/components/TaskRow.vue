@@ -100,7 +100,7 @@ const deadlinePillClass = computed(() => {
         {{ task.description }}
       </p>
 
-      <div class="flex items-center gap-2 pt-0.5">
+      <div class="flex flex-wrap items-center gap-x-2 gap-y-1 pt-0.5">
         <span
           class="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-semibold"
           :class="deadlinePillClass"

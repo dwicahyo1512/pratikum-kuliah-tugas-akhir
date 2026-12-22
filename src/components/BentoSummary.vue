@@ -5,14 +5,14 @@ const store = useTugasKuStore()
 </script>
 
 <template>
-  <section aria-label="Ringkasan progres minggu ini" class="grid grid-cols-[1fr_104px] gap-2.5">
+  <section aria-label="Ringkasan progres minggu ini" class="grid grid-cols-[minmax(0,1fr)_88px] gap-2.5 sm:grid-cols-[minmax(0,1fr)_104px]">
     <!-- Summary Main Tile -->
-    <div class="tk-card flex flex-col justify-between gap-2.5 px-4 py-3.5">
-      <div class="flex items-baseline gap-2">
-        <span class="font-heading text-[28px] leading-none font-bold text-[var(--tk-text)]">
+    <div class="tk-card flex min-w-0 flex-col justify-between gap-2.5 px-3.5 py-3.5 sm:px-4">
+      <div class="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+        <span class="font-heading text-[26px] leading-none font-bold text-[var(--tk-text)] sm:text-[28px]">
           {{ store.activeTaskCount }}
         </span>
-        <span class="text-sm font-semibold text-[var(--tk-text)]">Tugas Minggu Ini</span>
+        <span class="text-xs font-semibold text-[var(--tk-text)] sm:text-sm">Tugas Minggu Ini</span>
       </div>
 
       <!-- 5-Segment Progress Track -->

@@ -47,11 +47,13 @@ const icsUrl = computed(() => {
   return 'https://tugasku.app/api/calendar.ics'
 })
 
+/** Mengatur tanggal yang dipilih pada kalender kembali ke hari ini. */
 function goToToday() {
   const now = new Date()
   selectedDate.value = new Date(now.getFullYear(), now.getMonth(), now.getDate())
 }
 
+/** Menyalin URL feed kalender (.ics) ke clipboard untuk dilanggan di Google/Apple Calendar. */
 async function copyIcs() {
   try {
     await navigator.clipboard.writeText(icsUrl.value)
@@ -166,6 +168,7 @@ const dayGroups = computed<DayGroup[]>(() => {
   return groups
 })
 
+/** Membuka halaman detail tugas jika event yang diklik merupakan deadline sebuah tugas. */
 function handleEventClick(ev: TimelineEvent) {
   if (ev.taskId) {
     store.selectedTaskId = ev.taskId
@@ -215,8 +218,8 @@ function handleEventClick(ev: TimelineEvent) {
         widget kalender HP.
       </p>
 
-      <div class="flex items-center justify-between gap-2 rounded-xl bg-[var(--tk-subtle)] p-2 pl-3">
-        <code class="truncate text-[11px] font-medium text-[var(--tk-text)]">{{ icsUrl }}</code>
+      <div class="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-[var(--tk-subtle)] p-2 pl-3 sm:flex-nowrap">
+        <code class="min-w-0 flex-1 truncate text-[11px] font-medium text-[var(--tk-text)]">{{ icsUrl }}</code>
         <div class="flex shrink-0 items-center gap-1.5">
           <a
             href="/api/calendar.ics"
@@ -238,12 +241,12 @@ function handleEventClick(ev: TimelineEvent) {
     </section>
 
     <!-- 7-Day Week Strip -->
-    <div class="grid grid-cols-7 gap-1.5">
+    <div class="grid grid-cols-7 gap-1 sm:gap-1.5">
       <button
         v-for="d in weekDays"
         :key="d.label + d.dateNum"
         type="button"
-        class="flex flex-col items-center gap-1 rounded-2xl border py-2.5 transition-colors"
+        class="flex min-w-0 flex-col items-center gap-1 rounded-2xl border py-2 transition-colors sm:py-2.5"
         :class="
           d.isSelected
             ? 'border-[var(--tk-primary)] bg-[var(--tk-primary)] text-[var(--tk-on-primary)]'
@@ -279,7 +282,7 @@ function handleEventClick(ev: TimelineEvent) {
           <div
             v-for="ev in group.events"
             :key="ev.id"
-            class="grid grid-cols-[46px_1fr] items-center gap-2.5"
+            class="grid grid-cols-[44px_minmax(0,1fr)] items-center gap-2.5"
           >
             <span class="text-[11px] font-semibold text-[var(--tk-text-secondary)]">
               {{ ev.time }}

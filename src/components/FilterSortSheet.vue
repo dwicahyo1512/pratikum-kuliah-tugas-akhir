@@ -33,6 +33,7 @@ const rangeOptions: { value: TaskTimeRange; label: string }[] = [
   { value: 'all', label: 'Semua' },
 ]
 
+/** Menambah atau menghapus mata kuliah dalam daftar filter lokal (multi-select). */
 function toggleCourse(name: string) {
   if (localCourses.value.includes(name)) {
     localCourses.value = localCourses.value.filter((c) => c !== name)
@@ -41,12 +42,14 @@ function toggleCourse(name: string) {
   }
 }
 
+/** Mengembalikan pilihan filter sementara di sheet ke pengaturan awal. */
 function resetLocal() {
   localSort.value = 'deadline'
   localRange.value = 'all'
   localCourses.value = []
 }
 
+/** Menerapkan pilihan filter & urutan lokal ke store global lalu menutup sheet. */
 function apply() {
   store.sortBy = localSort.value
   store.timeRange = localRange.value
@@ -74,7 +77,7 @@ function apply() {
           role="dialog"
           aria-modal="true"
           aria-label="Filter dan Urutkan Tugas"
-          class="w-full rounded-t-[24px] border border-[var(--tk-border)] bg-[var(--tk-card)] p-5 shadow-2xl sm:max-w-md sm:rounded-[24px]"
+          class="max-h-[92dvh] w-full overflow-y-auto rounded-t-[24px] border border-[var(--tk-border)] bg-[var(--tk-card)] p-5 shadow-2xl sm:max-w-md sm:rounded-[24px]"
         >
           <div class="mx-auto mb-3 h-1 w-10 rounded-full bg-[var(--tk-border)] sm:hidden" />
 

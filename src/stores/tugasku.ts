@@ -81,6 +81,7 @@ export const useTugasKuStore = defineStore('tugasku', () => {
   let toastTimer: ReturnType<typeof setTimeout> | null = null
   let toastCounter = 0
 
+  /** Menampilkan notifikasi toast sementara (4.8 detik) dengan opsi tombol "Urungkan". */
   function showToast(message: string, undo?: () => void) {
     if (toastTimer) clearTimeout(toastTimer)
     toastCounter += 1
@@ -95,17 +96,20 @@ export const useTugasKuStore = defineStore('tugasku', () => {
     }, 4800)
   }
 
+  /** Menutup toast yang sedang tampil dan membatalkan timer otomatisnya. */
   function dismissToast() {
     if (toastTimer) clearTimeout(toastTimer)
     toast.value = null
   }
 
+  /** Menjalankan fungsi undo milik toast aktif lalu menutup toast tersebut. */
   function triggerUndo() {
     const fn = toast.value?.undo
     dismissToast()
     if (fn) fn()
   }
 
+  /** Menyimpan salinan tasks, courses, dan notes ke localStorage untuk dukungan mode offline. */
   function saveCache() {
     try {
       const payload: CachedData = {
@@ -120,6 +124,7 @@ export const useTugasKuStore = defineStore('tugasku', () => {
     }
   }
 
+  /** Memuat data cache offline dari localStorage. Mengembalikan true jika ada data yang dimuat. */
   function loadCache(): boolean {
     try {
       const raw = localStorage.getItem(CACHE_KEY)
@@ -134,6 +139,7 @@ export const useTugasKuStore = defineStore('tugasku', () => {
     }
   }
 
+  /** Menyimpan preferensi profil pengguna dan pengaturan integrasi ke localStorage. */
   function savePrefs() {
     try {
       const payload: StoredPrefs = {
@@ -146,6 +152,7 @@ export const useTugasKuStore = defineStore('tugasku', () => {
     }
   }
 
+  /** Memuat preferensi profil dan integrasi tersimpan dari localStorage. */
   function loadPrefs() {
     try {
       const raw = localStorage.getItem(PREFS_KEY)
@@ -162,6 +169,7 @@ export const useTugasKuStore = defineStore('tugasku', () => {
     }
   }
 
+  /** Memasang listener online/offline browser agar status koneksi dan sinkronisasi D1 tetap terbaru. */
   function bindNetworkListeners() {
     if (typeof window === 'undefined') return
     const handleOnline = () => {
@@ -176,6 +184,10 @@ export const useTugasKuStore = defineStore('tugasku', () => {
     window.addEventListener('offline', handleOffline)
   }
 
+  /**
+   * Memuat data awal aplikasi: baca preferensi dan cache lokal terlebih dahulu agar cepat,
+   * lalu ambil data terbaru dari endpoint /api/bootstrap.
+   */
   async function bootstrap(silent = false) {
     loadPrefs()
     const hadCache = loadCache()
@@ -298,6 +310,7 @@ export const useTugasKuStore = defineStore('tugasku', () => {
     return count
   })
 
+  /** Mengembalikan seluruh filter, pencarian, urutan, dan rentang waktu ke nilai default. */
   function resetFilters() {
     searchQuery.value = ''
     statusFilter.value = 'all'
@@ -306,6 +319,7 @@ export const useTugasKuStore = defineStore('tugasku', () => {
     timeRange.value = 'all'
   }
 
+  /** Mengaktifkan atau menonaktifkan filter satu mata kuliah dari chip di halaman Beranda. */
   function toggleSingleCourseFilter(courseName: string | null) {
     if (!courseName) {
       selectedCourses.value = []
@@ -319,6 +333,7 @@ export const useTugasKuStore = defineStore('tugasku', () => {
   }
 
   // Modal & sheet actions
+  /** Membuka modal tambah tugas baru, opsional dengan mata kuliah default yang sudah dipilih. */
   function openCreateTaskModal(defaultCourse?: string) {
     editingTask.value = defaultCourse
       ? {
@@ -337,6 +352,7 @@ export const useTugasKuStore = defineStore('tugasku', () => {
     taskModalOpen.value = true
   }
 
+  /** Membuka modal dalam mode edit dengan salinan data tugas (termasuk checklist) agar tidak mengubah state sebelum disimpan. */
   function openEditTaskModal(task: TaskItem) {
     editingTask.value = {
       ...task,
@@ -345,16 +361,22 @@ export const useTugasKuStore = defineStore('tugasku', () => {
     taskModalOpen.value = true
   }
 
+  /** Membuka bottom sheet form mata kuliah untuk menambah baru atau mengedit matkul tertentu. */
   function openCreateCourseSheet(course?: CourseItem) {
     editingCourse.value = course ? { ...course } : null
     courseSheetOpen.value = true
   }
 
+  /** Menetapkan tugas yang akan dihapus sehingga dialog konfirmasi terbuka. */
   function requestDeleteTask(task: TaskItem) {
     deleteTargetTask.value = task
   }
 
   // Task CRUD
+  /**
+   * Membuat tugas baru dengan pendekatan optimistic update:
+   * langsung tampil di UI dan cache lokal, lalu dikirim ke API /api/tasks saat online.
+   */
   async function createTask(input: {
     title: string
     course: string
@@ -402,6 +424,10 @@ export const useTugasKuStore = defineStore('tugasku', () => {
     }
   }
 
+  /**
+   * Memperbarui sebagian data tugas (optimistic update), menampilkan toast (opsional undo status),
+   * lalu menyinkronkan perubahan ke endpoint PATCH /api/tasks/:id saat online.
+   */
   async function updateTask(
     id: string,
     patch: Partial<{
@@ -461,6 +487,7 @@ export const useTugasKuStore = defineStore('tugasku', () => {
     }
   }
 
+  /** Mengubah status tugas antara 'done' dan 'todo' sekaligus menyediakan opsi Urungkan di toast. */
   async function toggleTaskDone(task: TaskItem) {
     const prevStatus = task.status
     const nextStatus: TaskStatus = task.status === 'done' ? 'todo' : 'done'
@@ -474,6 +501,7 @@ export const useTugasKuStore = defineStore('tugasku', () => {
     )
   }
 
+  /** Membalik status selesai/belum pada satu item checklist di dalam tugas. */
   async function toggleChecklistStep(task: TaskItem, stepId: string) {
     const nextChecklist = task.checklist.map((item) =>
       item.id === stepId ? { ...item, done: !item.done } : item,
@@ -481,6 +509,7 @@ export const useTugasKuStore = defineStore('tugasku', () => {
     await updateTask(task.id, { checklist: nextChecklist }, { silentToast: true })
   }
 
+  /** Menambahkan langkah checklist baru ke dalam sebuah tugas. */
   async function addChecklistStep(task: TaskItem, text: string) {
     const trimmed = text.trim()
     if (!trimmed) return
@@ -491,6 +520,10 @@ export const useTugasKuStore = defineStore('tugasku', () => {
     await updateTask(task.id, { checklist: nextChecklist }, { toastLabel: 'Langkah pengerjaan ditambahkan' })
   }
 
+  /**
+   * Menghapus tugas dari state lokal dan server (DELETE /api/tasks/:id),
+   * dengan opsi Urungkan pada toast untuk membuat ulang tugas tersebut.
+   */
   async function deleteTask(id: string) {
     const existing = tasks.value.find((t) => t.id === id)
     if (!existing) return
@@ -524,6 +557,7 @@ export const useTugasKuStore = defineStore('tugasku', () => {
   }
 
   // Course CRUD
+  /** Menambah mata kuliah baru atau memperbarui mata kuliah yang sudah ada (lokal + API /api/courses). */
   async function saveCourse(input: {
     id?: string
     name: string
@@ -603,6 +637,7 @@ export const useTugasKuStore = defineStore('tugasku', () => {
   }
 
   // Notes CRUD
+  /** Menyimpan catatan kuliah baru secara optimistic lalu mengirimnya ke POST /api/notes. */
   async function createNote(input: { course: string; title: string; content: string }) {
     const tempId = `local-note-${crypto.randomUUID()}`
     const optimistic: NoteItem = {
@@ -631,6 +666,7 @@ export const useTugasKuStore = defineStore('tugasku', () => {
     }
   }
 
+  /** Menghapus catatan kuliah dari state lokal dan server (DELETE /api/notes/:id). */
   async function deleteNote(id: string) {
     notes.value = notes.value.filter((n) => n.id !== id)
     saveCache()
@@ -644,16 +680,19 @@ export const useTugasKuStore = defineStore('tugasku', () => {
   }
 
   // Profile & preferences
+  /** Memperbarui data profil pengguna dan menyimpannya ke localStorage. */
   function updateProfile(patch: Partial<UserProfile>) {
     profile.value = { ...profile.value, ...patch }
     savePrefs()
   }
 
+  /** Memperbarui pengaturan notifikasi/integrasi dan menyimpannya ke localStorage. */
   function updateIntegrations(patch: Partial<IntegrationSettings>) {
     integrations.value = { ...integrations.value, ...patch }
     savePrefs()
   }
 
+  /** Mengekspor seluruh data (profil, matkul, tugas, catatan, integrasi) menjadi file JSON untuk backup. */
   function exportBackupJson() {
     const payload = {
       exportedAt: new Date().toISOString(),

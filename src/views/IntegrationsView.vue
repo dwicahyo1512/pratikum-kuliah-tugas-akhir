@@ -40,6 +40,7 @@ const liveWidgetJson = computed(() => {
   )
 })
 
+/** Menyimpan event beforeinstallprompt agar pengguna bisa memasang aplikasi sebagai PWA lewat tombol. */
 function handleInstallPrompt(e: Event) {
   e.preventDefault()
   deferredPrompt.value = e as BeforeInstallPromptEvent
@@ -53,6 +54,7 @@ onBeforeUnmount(() => {
   window.removeEventListener('beforeinstallprompt', handleInstallPrompt)
 })
 
+/** Membuka dialog pemasangan PWA native atau memberi petunjuk Add to Home Screen jika belum tersedia. */
 async function triggerPwaInstall() {
   if (deferredPrompt.value) {
     await deferredPrompt.value.prompt()
@@ -63,6 +65,7 @@ async function triggerPwaInstall() {
   }
 }
 
+/** Menyalin kode pairing bot Telegram (/link ...) ke clipboard. */
 async function copyPairingCode() {
   try {
     await navigator.clipboard.writeText(store.integrations.pairingCode)
@@ -76,6 +79,7 @@ async function copyPairingCode() {
   }
 }
 
+/** Menyalin URL endpoint JSON widget (/api/tasks/widget) ke clipboard. */
 async function copyWidgetApi() {
   try {
     await navigator.clipboard.writeText(widgetApiUrl.value)
@@ -89,10 +93,12 @@ async function copyWidgetApi() {
   }
 }
 
+/** Menampilkan simulasi pengiriman pesan uji coba ke bot Telegram. */
 function sendTestBotMessage() {
   store.showToast(`Tes pesan dikirim ke @TugasKuBot (${store.activeTaskCount} tugas aktif)`)
 }
 
+/** Membalik status aktif/nonaktif untuk salah satu pengaturan integrasi atau jadwal cron notifikasi. */
 function toggleSetting(
   key: 'webPush' | 'telegramBot' | 'cron24h' | 'cron3h' | 'cronMorning' | 'cronAtDeadline',
 ) {
@@ -126,10 +132,10 @@ function toggleSetting(
     <!-- 2-Column Split on Desktop matching Screen 05 / 4. Desktop Integrasi & Widget -->
     <div class="grid grid-cols-1 gap-5 md:grid-cols-2 md:items-start">
       <!-- LEFT COLUMN: PWA & Bot Telegram + Cron Rules -->
-      <div class="space-y-4">
+      <div class="min-w-0 space-y-4">
         <!-- PWA Install & Shortcuts Card -->
         <section class="tk-card space-y-3 p-4">
-          <div class="flex items-center justify-between gap-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
             <div class="flex items-center gap-2">
               <UIcon name="i-lucide-smartphone" class="size-4 text-[var(--tk-primary)]" />
               <h2 class="font-heading text-sm font-bold text-[var(--tk-text)]">
@@ -195,12 +201,12 @@ function toggleSetting(
           </p>
 
           <div class="flex items-center justify-between gap-2 rounded-xl bg-[var(--tk-subtle)] p-2 pl-3">
-            <code class="text-xs font-semibold text-[var(--tk-on-primary-soft)]">
+            <code class="min-w-0 flex-1 truncate text-xs font-semibold text-[var(--tk-on-primary-soft)]">
               {{ store.integrations.pairingCode }}
             </code>
             <button
               type="button"
-              class="rounded-lg bg-[var(--tk-primary)] px-3 py-1 text-[10.5px] font-semibold text-[var(--tk-on-primary)] hover:opacity-90"
+              class="shrink-0 rounded-lg bg-[var(--tk-primary)] px-3 py-1 text-[10.5px] font-semibold text-[var(--tk-on-primary)] hover:opacity-90"
               @click="copyPairingCode"
             >
               {{ copiedCode ? 'Tersalin' : 'Salin' }}
@@ -262,10 +268,10 @@ function toggleSetting(
       </div>
 
       <!-- RIGHT COLUMN: Widget API Endpoint + Live Home Screen Widget Gallery -->
-      <div class="space-y-4">
+      <div class="min-w-0 space-y-4">
         <!-- Widget API Card -->
         <section class="tk-card space-y-3 p-4">
-          <div class="flex items-center justify-between gap-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
             <h2 class="font-heading text-sm font-bold text-[var(--tk-text)]">
               Endpoint Widget (KWGT / Scriptable)
             </h2>
@@ -310,7 +316,7 @@ function toggleSetting(
           </div>
 
           <!-- Small Widgets Row: 2x2 + Lockscreen -->
-          <div class="grid grid-cols-2 gap-2.5">
+          <div class="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
             <div class="space-y-1.5 rounded-2xl border border-[#21332A] bg-[#101A15] p-3.5 text-[#ECFDF5]">
               <div class="text-[10px] font-medium text-[#597A6A]">Widget 2x2</div>
               <div class="font-heading text-xl font-bold text-[#6EE7B7]">

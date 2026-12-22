@@ -33,11 +33,13 @@ const progressPct = computed(() =>
   courseTasks.value.length > 0 ? Math.round((doneCount.value / courseTasks.value.length) * 100) : 0,
 )
 
+/** Memilih tugas untuk ditampilkan pada halaman detail tugas (/tasks/:id). */
 function openTask(task: TaskItem) {
   store.selectedTaskId = task.id
   void router.push(`/tasks/${task.id}`)
 }
 
+/** Validasi dan simpan catatan kuliah baru yang terikat dengan mata kuliah yang sedang dibuka. */
 async function addNote() {
   if (!course.value || newNoteTitle.value.trim().length < 2 || !newNoteContent.value.trim()) return
   await store.createNote({
@@ -100,13 +102,13 @@ async function addNote() {
           />
         </div>
 
-        <div class="flex items-center justify-between gap-2">
+        <div class="flex flex-wrap items-center justify-between gap-2">
           <p class="text-[11px] font-medium text-[var(--tk-text-secondary)]">
             {{ activeCount }} tugas aktif, {{ doneCount }} selesai ({{ progressPct }}%)
           </p>
           <button
             type="button"
-            class="inline-flex items-center gap-1 rounded-full bg-[var(--tk-primary)] px-3 py-1 text-[11px] font-semibold text-[var(--tk-on-primary)] hover:opacity-90"
+            class="inline-flex shrink-0 items-center gap-1 rounded-full bg-[var(--tk-primary)] px-3 py-1 text-[11px] font-semibold text-[var(--tk-on-primary)] hover:opacity-90"
             @click="store.openCreateTaskModal(course.name)"
           >
             <UIcon name="i-lucide-plus" class="size-3" />
@@ -198,12 +200,12 @@ async function addNote() {
           :key="note.id"
           class="tk-card space-y-1 p-4"
         >
-          <div class="flex items-center justify-between">
-            <h3 class="font-sans text-xs font-semibold text-[var(--tk-text)]">{{ note.title }}</h3>
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="min-w-0 font-sans text-xs font-semibold text-[var(--tk-text)]">{{ note.title }}</h3>
             <button
               type="button"
               aria-label="Hapus catatan"
-              class="text-[var(--tk-text-muted)] hover:text-[var(--tk-destructive)]"
+              class="shrink-0 text-[var(--tk-text-muted)] hover:text-[var(--tk-destructive)]"
               @click="store.deleteNote(note.id)"
             >
               <UIcon name="i-lucide-trash-2" class="size-3.5" />

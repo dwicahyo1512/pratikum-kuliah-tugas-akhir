@@ -33,6 +33,7 @@ const deadlinePillClass = computed(() => {
   return 'bg-[var(--tk-subtle)] text-[var(--tk-text-secondary)]'
 })
 
+/** Mengubah status pengerjaan tugas (Todo / In Progress / Done) dengan dukungan undo pada toast. */
 function setStatus(status: TaskStatus) {
   if (status === props.task.status) return
   void store.updateTask(
@@ -50,6 +51,7 @@ function setStatus(status: TaskStatus) {
   )
 }
 
+/** Menambahkan langkah checklist baru dari input cepat lalu mengosongkan kolom input. */
 function submitStep() {
   if (!newStepText.value.trim()) return
   void store.addChecklistStep(props.task, newStepText.value)
@@ -164,11 +166,11 @@ function submitStep() {
           v-model="newStepText"
           type="text"
           placeholder="Tambah langkah pengerjaan..."
-          class="tk-subtle-input flex-1 px-3 py-1.5 text-xs"
+          class="tk-subtle-input min-w-0 flex-1 px-3 py-1.5 text-xs"
         />
         <button
           type="submit"
-          class="rounded-xl bg-[var(--tk-subtle)] px-3 py-1.5 text-xs font-semibold text-[var(--tk-text)] transition-colors hover:bg-[var(--tk-primary-soft)] hover:text-[var(--tk-on-primary-soft)]"
+          class="shrink-0 rounded-xl bg-[var(--tk-subtle)] px-3 py-1.5 text-xs font-semibold text-[var(--tk-text)] transition-colors hover:bg-[var(--tk-primary-soft)] hover:text-[var(--tk-on-primary-soft)]"
         >
           Tambah
         </button>
@@ -176,32 +178,32 @@ function submitStep() {
     </div>
 
     <!-- Bottom Action Row -->
-    <div class="flex items-center gap-2 pt-1">
+    <div class="flex flex-wrap items-center gap-2 pt-1">
       <button
         type="button"
         aria-label="Hapus tugas"
-        class="inline-flex h-10 items-center justify-center gap-1.5 rounded-xl bg-[var(--tk-destructive-soft)] px-3.5 text-xs font-semibold text-[var(--tk-destructive)] transition-opacity hover:opacity-90"
+        class="inline-flex h-10 shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-xl bg-[var(--tk-destructive-soft)] px-3.5 text-xs font-semibold text-[var(--tk-destructive)] transition-opacity hover:opacity-90"
         @click="store.requestDeleteTask(task)"
       >
-        <UIcon name="i-lucide-trash-2" class="size-3.5" />
+        <UIcon name="i-lucide-trash-2" class="size-3.5 shrink-0" />
         <span v-if="!compact">Hapus</span>
       </button>
 
       <button
         type="button"
-        class="inline-flex h-10 flex-1 items-center justify-center gap-1.5 rounded-xl bg-[var(--tk-subtle)] px-3.5 text-xs font-semibold text-[var(--tk-text)] transition-colors hover:bg-[var(--tk-border)]"
+        class="inline-flex h-10 min-w-[110px] flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-xl bg-[var(--tk-subtle)] px-3 text-xs font-semibold text-[var(--tk-text)] transition-colors hover:bg-[var(--tk-border)]"
         @click="store.openEditTaskModal(task)"
       >
-        <UIcon name="i-lucide-pencil" class="size-3.5" />
+        <UIcon name="i-lucide-pencil" class="size-3.5 shrink-0" />
         <span>Edit Tugas</span>
       </button>
 
       <button
         type="button"
-        class="inline-flex h-10 flex-1 items-center justify-center gap-1.5 rounded-xl bg-[var(--tk-primary)] px-3.5 text-xs font-semibold text-[var(--tk-on-primary)] transition-opacity hover:opacity-90"
+        class="inline-flex h-10 min-w-[130px] flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-xl bg-[var(--tk-primary)] px-3 text-xs font-semibold text-[var(--tk-on-primary)] transition-opacity hover:opacity-90"
         @click="store.toggleTaskDone(task)"
       >
-        <UIcon :name="task.status === 'done' ? 'i-lucide-rotate-ccw' : 'i-lucide-check'" class="size-4" />
+        <UIcon :name="task.status === 'done' ? 'i-lucide-rotate-ccw' : 'i-lucide-check'" class="size-4 shrink-0" />
         <span>{{ task.status === 'done' ? 'Buka Lagi' : 'Tandai Selesai' }}</span>
       </button>
     </div>

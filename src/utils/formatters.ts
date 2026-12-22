@@ -9,6 +9,10 @@ export const COURSE_COLOR_SWATCHES: { key: CourseColor; label: string; hex: stri
   { key: 'slate', label: 'Slate', hex: '#475569' },
 ]
 
+/**
+ * Mengembalikan kelas CSS warna badge mata kuliah (misalnya 'subj-green').
+ * Jika tidak ditemukan di daftar courses, menebak warna berdasarkan kata kunci nama matkul.
+ */
 export function getCourseColorClass(courseName: string, courses: CourseItem[]): string {
   const found = courses.find(
     (c) =>
@@ -24,6 +28,10 @@ export function getCourseColorClass(courseName: string, courses: CourseItem[]): 
   return 'subj-green'
 }
 
+/**
+ * Mengambil nama pendek (shortName) dari sebuah mata kuliah.
+ * Jika tidak ditemukan, mengembalikan nama lengkap aslinya.
+ */
 export function getCourseShortName(courseName: string, courses: CourseItem[]): string {
   const found = courses.find(
     (c) =>
@@ -33,6 +41,7 @@ export function getCourseShortName(courseName: string, courses: CourseItem[]): s
   return found ? found.shortName : courseName
 }
 
+/** Mengubah kode status tugas ('todo' | 'in_progress' | 'done') menjadi label bahasa Indonesia. */
 export function formatStatusLabel(status: TaskStatus): string {
   if (status === 'in_progress') return 'Progress'
   if (status === 'done') return 'Selesai'
@@ -44,6 +53,10 @@ export interface DeadlineBadgeInfo {
   tone: 'urgent' | 'warning' | 'neutral' | 'done'
 }
 
+/**
+ * Menghitung label dan tingkat urgensi deadline (urgent, warning, neutral, atau done)
+ * berdasarkan selisih hari antara waktu sekarang dan dueAt.
+ */
 export function getDeadlineBadge(dueAt: number | null, status: TaskStatus): DeadlineBadgeInfo {
   if (status === 'done') {
     return { label: 'Selesai', tone: 'done' }
@@ -106,6 +119,7 @@ const ID_MONTHS_SHORT = [
   'Des',
 ]
 
+/** Memformat timestamp ke tanggal lengkap bahasa Indonesia (contoh: "Selasa, 22 Desember 2026"). */
 export function formatIndonesianDate(timestamp: number): string {
   const d = new Date(timestamp)
   const day = ID_DAYS[d.getDay()] ?? ''
@@ -113,23 +127,27 @@ export function formatIndonesianDate(timestamp: number): string {
   return `${day}, ${d.getDate()} ${month} ${d.getFullYear()}`
 }
 
+/** Memformat timestamp ke tanggal ringkas (contoh: "22 Des 2026"). */
 export function formatShortDate(timestamp: number): string {
   const d = new Date(timestamp)
   const month = ID_MONTHS_SHORT[d.getMonth()] ?? ''
   return `${d.getDate()} ${month} ${d.getFullYear()}`
 }
 
+/** Memformat objek Date menjadi header hari ringkas (contoh: "Sel, 22 Des"). */
 export function formatDayHeader(date: Date): string {
   const dayShort = ID_DAYS_SHORT[date.getDay()] ?? ''
   const monthShort = ID_MONTHS_SHORT[date.getMonth()] ?? ''
   return `${dayShort}, ${date.getDate()} ${monthShort}`
 }
 
+/** Memformat objek Date menjadi bulan dan tahun (contoh: "Desember 2026"). */
 export function formatMonthYear(date: Date): string {
   const month = ID_MONTHS[date.getMonth()] ?? ''
   return `${month} ${date.getFullYear()}`
 }
 
+/** Memformat timestamp menjadi jam dengan akhiran WIB (contoh: "23:59 WIB"). */
 export function formatTimeWib(timestamp: number): string {
   const d = new Date(timestamp)
   const hh = String(d.getHours()).padStart(2, '0')
@@ -137,6 +155,7 @@ export function formatTimeWib(timestamp: number): string {
   return `${hh}:${mm} WIB`
 }
 
+/** Mengubah timestamp menjadi format string YYYY-MM-DD untuk input type="date". */
 export function toDateInputValue(timestamp: number): string {
   const d = new Date(timestamp)
   const y = d.getFullYear()
@@ -145,6 +164,7 @@ export function toDateInputValue(timestamp: number): string {
   return `${y}-${m}-${day}`
 }
 
+/** Mengubah timestamp menjadi format string HH:mm untuk input type="time". */
 export function toTimeInputValue(timestamp: number): string {
   const d = new Date(timestamp)
   const hh = String(d.getHours()).padStart(2, '0')
@@ -152,6 +172,7 @@ export function toTimeInputValue(timestamp: number): string {
   return `${hh}:${mm}`
 }
 
+/** Mengambil maksimal 2 huruf inisial dari nama pengguna (default: 'TK'). */
 export function getInitials(name: string): string {
   const parts = name.trim().split(/\s+/).filter(Boolean)
   if (parts.length === 0) return 'TK'
@@ -159,6 +180,7 @@ export function getInitials(name: string): string {
   return `${parts[0]?.[0] ?? ''}${parts[1]?.[0] ?? ''}`.toUpperCase()
 }
 
+/** Mengambil nama hari dalam bahasa Indonesia dari objek Date (contoh: "Senin"). */
 export function getDayNameIndonesian(date: Date): string {
   return ID_DAYS[date.getDay()] ?? 'Senin'
 }

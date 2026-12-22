@@ -46,6 +46,7 @@ watch(
   },
 )
 
+/** Validasi dan simpan data mata kuliah baru atau hasil edit ke store & API, lalu tutup sheet. */
 async function submit() {
   if (name.value.trim().length < 2) {
     error.value = 'Nama mata kuliah minimal 2 karakter.'
@@ -82,7 +83,7 @@ async function submit() {
           role="dialog"
           aria-modal="true"
           :aria-label="isEdit ? 'Edit Mata Kuliah' : 'Tambah Mata Kuliah'"
-          class="w-full rounded-t-[24px] border border-[var(--tk-border)] bg-[var(--tk-card)] p-5 shadow-2xl sm:max-w-md sm:rounded-[24px]"
+          class="max-h-[92dvh] w-full overflow-y-auto rounded-t-[24px] border border-[var(--tk-border)] bg-[var(--tk-card)] p-5 shadow-2xl sm:max-w-md sm:rounded-[24px]"
         >
           <div class="mx-auto mb-3 h-1 w-10 rounded-full bg-[var(--tk-border)] sm:hidden" />
 
@@ -120,7 +121,7 @@ async function submit() {
             <!-- Color Swatches -->
             <div class="space-y-2">
               <span class="block text-xs font-semibold text-[var(--tk-text)]">Warna Badge</span>
-              <div class="flex items-center gap-2.5">
+              <div class="flex flex-wrap items-center gap-2.5">
                 <button
                   v-for="sw in COURSE_COLOR_SWATCHES"
                   :key="sw.key"
@@ -156,20 +157,20 @@ async function submit() {
                 </button>
               </div>
 
-              <div class="grid grid-cols-2 gap-2.5 pt-1">
+              <div class="grid grid-cols-1 gap-2.5 pt-1 sm:grid-cols-2">
                 <input
                   v-model="scheduleTime"
                   type="text"
                   placeholder="10:00 - 11:40 WIB"
                   aria-label="Jam kuliah"
-                  class="tk-subtle-input px-3 py-2 text-xs"
+                  class="tk-subtle-input min-w-0 w-full px-3 py-2 text-xs"
                 />
                 <input
                   v-model="room"
                   type="text"
                   placeholder="Lab AI / R. C301"
                   aria-label="Ruang kuliah"
-                  class="tk-subtle-input px-3 py-2 text-xs"
+                  class="tk-subtle-input min-w-0 w-full px-3 py-2 text-xs"
                 />
               </div>
             </div>

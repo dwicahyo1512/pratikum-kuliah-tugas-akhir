@@ -24,6 +24,7 @@ const isSubmitting = ref(false)
 
 const isEditMode = computed(() => Boolean(store.editingTask?.id))
 
+/** Mengisi field form modal dari data tugas yang diedit atau nilai default untuk tugas baru. */
 function initForm() {
   touched.value = false
   const t = store.editingTask
@@ -62,6 +63,7 @@ watch(
   },
 )
 
+/** Menerapkan pilihan tanggal cepat (Hari Ini, Besok, atau Akhir Pekan) dengan jam default 23:59. */
 function applyQuickDate(preset: 'today' | 'tomorrow' | 'weekend') {
   activeQuickDate.value = preset
   const d = new Date()
@@ -115,10 +117,12 @@ const statusOptions: { value: TaskStatus; label: string }[] = [
   { value: 'done', label: 'Done' },
 ]
 
+/** Menutup modal form tambah/edit tugas. */
 function close() {
   store.taskModalOpen = false
 }
 
+/** Validasi input form lalu simpan tugas baru atau perbarui tugas yang sedang diedit melalui store. */
 async function handleSubmit() {
   touched.value = true
   if (title.value.trim().length < 3 || (status.value !== 'done' && deadlineError.value)) {
@@ -151,6 +155,7 @@ async function handleSubmit() {
   }
 }
 
+/** Menutup modal edit dan membuka dialog konfirmasi hapus untuk tugas saat ini. */
 function handleDeleteFromEdit() {
   if (!store.editingTask?.id) return
   const target = store.editingTask
@@ -323,12 +328,12 @@ function handleDeleteFromEdit() {
                 </button>
               </div>
 
-              <div class="grid grid-cols-2 gap-2.5">
+              <div class="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
                 <input
                   v-model="dueDateStr"
                   type="date"
                   aria-label="Tanggal deadline"
-                  class="tk-input px-3 py-2 text-xs font-medium"
+                  class="tk-input min-w-0 w-full px-3 py-2 text-xs font-medium"
                   :class="deadlineError ? '!border-[var(--tk-destructive)]' : ''"
                   @input="activeQuickDate = 'custom'"
                 />
@@ -336,7 +341,7 @@ function handleDeleteFromEdit() {
                   v-model="dueTimeStr"
                   type="time"
                   aria-label="Jam deadline"
-                  class="tk-input px-3 py-2 text-xs font-medium"
+                  class="tk-input min-w-0 w-full px-3 py-2 text-xs font-medium"
                   :class="deadlineError ? '!border-[var(--tk-destructive)]' : ''"
                   @input="activeQuickDate = 'custom'"
                 />
@@ -415,11 +420,11 @@ function handleDeleteFromEdit() {
             </div>
 
             <!-- Footer CTA -->
-            <div class="flex items-center gap-2.5 pt-1">
+            <div class="flex flex-wrap items-center gap-2.5 pt-1">
               <button
                 v-if="isEditMode"
                 type="button"
-                class="h-11 rounded-xl bg-[var(--tk-destructive-soft)] px-4 text-xs font-semibold text-[var(--tk-destructive)] transition-opacity hover:opacity-90"
+                class="h-11 shrink-0 whitespace-nowrap rounded-xl bg-[var(--tk-destructive-soft)] px-4 text-xs font-semibold text-[var(--tk-destructive)] transition-opacity hover:opacity-90"
                 @click="handleDeleteFromEdit"
               >
                 Hapus Tugas
@@ -427,7 +432,7 @@ function handleDeleteFromEdit() {
               <button
                 type="submit"
                 :disabled="isSubmitting"
-                class="h-11 flex-1 rounded-xl text-sm font-semibold transition-opacity"
+                class="h-11 min-w-[140px] flex-1 whitespace-nowrap rounded-xl px-4 text-sm font-semibold transition-opacity"
                 :class="
                   canSubmit
                     ? 'bg-[var(--tk-primary)] text-[var(--tk-on-primary)] hover:opacity-90'

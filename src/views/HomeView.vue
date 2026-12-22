@@ -20,6 +20,7 @@ const statusTabs: { value: 'all' | TaskStatus; label: string }[] = [
 ]
 
 // Handle PWA App Shortcut queries like /?due=soon or /tasks/new
+/** Menangani shortcut PWA dari URL query (misalnya /?due=soon) atau rute /tasks/new. */
 function handleRouteShortcuts() {
   if (route.query.due === 'soon') {
     store.timeRange = 'soon'
@@ -36,6 +37,7 @@ watch(() => route.fullPath, handleRouteShortcuts)
 const activeFiltered = computed(() => store.filteredTasks.filter((t) => t.status !== 'done'))
 const doneFiltered = computed(() => store.filteredTasks.filter((t) => t.status === 'done'))
 
+/** Memilih tugas yang diklik: pada layar mobile langsung buka halaman detail, pada desktop tampilkan di panel kanan. */
 function handleSelectTask(task: TaskItem) {
   store.selectedTaskId = task.id
   if (typeof window !== 'undefined' && window.innerWidth < 768) {
@@ -55,7 +57,7 @@ function handleSelectTask(task: TaskItem) {
 
         <!-- Search + Filter Sheet Trigger -->
         <div class="flex items-center gap-2">
-          <div class="relative flex-1">
+          <div class="relative min-w-0 flex-1">
             <UIcon
               name="i-lucide-search"
               class="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-[var(--tk-text-muted)]"

@@ -59,6 +59,7 @@ const passwordsMatch = computed(
 
 const previewTasks = computed(() => store.tasks.filter((t) => t.status !== 'done').slice(0, 2))
 
+/** Memproses login simulasi: memperbarui status autentikasi di store dan mengarahkan ke Beranda. */
 function handleLogin() {
   store.updateProfile({
     email: email.value.trim() || store.profile.email,
@@ -68,6 +69,7 @@ function handleLogin() {
   void router.push('/')
 }
 
+/** Memproses registrasi akun baru: menyimpan nama, email, dan semester ke store lalu membuka Beranda. */
 function handleRegister() {
   store.updateProfile({
     name: fullName.value.trim() || 'Dwi Cahyo',
@@ -79,6 +81,7 @@ function handleRegister() {
   void router.push('/')
 }
 
+/** Menampilkan konfirmasi pengiriman tautan reset kata sandi dan memulai hitung mundur kirim ulang. */
 function handleForgotSubmit() {
   forgotSent.value = true
   resendSeconds.value = 45
@@ -92,6 +95,7 @@ function handleForgotSubmit() {
   }, 1000)
 }
 
+/** Memvalidasi syarat kata sandi baru lalu menampilkan notifikasi sukses dan mengarahkan ke Beranda. */
 function handleResetSubmit() {
   if (!hasMinLength.value || !hasUpperAndNumber.value || !passwordsMatch.value) return
   resetSuccess.value = true
@@ -102,9 +106,9 @@ function handleResetSubmit() {
 </script>
 
 <template>
-  <div class="flex min-h-dvh flex-col items-center justify-center bg-[var(--tk-bg)] px-4 py-8">
-    <!-- Top Right Theme Toggle -->
-    <div class="fixed top-4 right-4 z-20 flex items-center gap-2">
+  <div class="flex min-h-dvh flex-col items-center bg-[var(--tk-bg)] px-4 py-4 sm:py-8">
+    <!-- Top Right Theme Toggle (in normal flow so it never overlaps mobile headers) -->
+    <div class="mb-4 flex w-full max-w-4xl items-center justify-end gap-2">
       <RouterLink
         to="/"
         class="rounded-full border border-[var(--tk-border)] bg-[var(--tk-card)] px-3.5 py-2 text-xs font-semibold text-[var(--tk-text-secondary)] hover:text-[var(--tk-text)]"
@@ -113,6 +117,8 @@ function handleResetSubmit() {
       </RouterLink>
       <ThemeTogglePill />
     </div>
+
+    <div class="flex w-full flex-1 items-center justify-center">
 
     <!-- DESKTOP SPLIT FOR LOGIN (Screen 01 / 5. Desktop max-w-4xl — Login Split) -->
     <div
@@ -410,7 +416,7 @@ function handleResetSubmit() {
         <p class="text-[11.5px] text-[var(--tk-text-secondary)]">
           Cek kotak masuk atau folder spam pada {{ email }}.
         </p>
-        <div class="flex items-center gap-2 pt-1">
+        <div class="flex flex-wrap items-center justify-center gap-2 pt-1">
           <span class="rounded-full bg-[var(--tk-subtle)] px-3 py-1.5 text-[11px] font-medium text-[var(--tk-text-secondary)]">
             Kirim ulang dalam 00:{{ String(resendSeconds).padStart(2, '0') }}
           </span>
@@ -511,6 +517,7 @@ function handleResetSubmit() {
         <UIcon name="i-lucide-check-circle-2" class="size-4 shrink-0" />
         <span>Kata sandi diperbarui. Mengarahkan ke Beranda...</span>
       </div>
+    </div>
     </div>
   </div>
 </template>
