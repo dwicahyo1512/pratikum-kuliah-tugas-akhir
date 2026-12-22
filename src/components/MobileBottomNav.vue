@@ -16,17 +16,17 @@ const navItems = [
 <template>
   <nav
     aria-label="Navigasi bawah mobile"
-    class="fixed inset-x-0 bottom-0 z-40 px-3 pb-[max(1rem,env(safe-area-inset-bottom))] pt-2 sm:px-4 md:hidden"
+    class="fixed inset-x-0 bottom-0 z-40 px-2.5 pb-[max(1rem,env(safe-area-inset-bottom))] pt-2 sm:px-4 md:hidden"
   >
     <div
-      class="mx-auto flex h-[56px] max-w-md items-center justify-between gap-1 rounded-full border border-[var(--tk-nav-border)] bg-[var(--tk-nav-bg)] px-2 pl-2.5 shadow-lg shadow-black/15"
+      class="mx-auto flex h-[56px] max-w-md items-center justify-between gap-1.5 rounded-full border border-[var(--tk-nav-border)] bg-[var(--tk-nav-bg)] px-1.5 shadow-lg shadow-black/15 sm:px-2 sm:pl-2.5"
     >
       <div class="flex min-w-0 flex-1 items-center justify-around gap-0.5 sm:justify-start">
         <RouterLink
           v-for="item in navItems"
           :key="item.to"
           :to="item.to"
-          class="whitespace-nowrap rounded-full px-2.5 py-2 text-[11px] font-semibold transition-colors duration-200 sm:px-3"
+          class="whitespace-nowrap rounded-full px-2 py-2 text-[10px] font-semibold transition-colors duration-200 min-[360px]:px-2.5 min-[360px]:text-[11px] sm:px-3"
           :class="
             item.match(route.path)
               ? 'bg-[var(--tk-nav-active-bg)] text-[var(--tk-nav-active-text)]'
